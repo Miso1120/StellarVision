@@ -1,5 +1,5 @@
 ## Spring Data JPA Repository 핵심 요약
-
+```java
 public interface UserRepository extends JpaRepository<User, Long> {
     // 커스텀 쿼리 메서드 추가 가능
 }
