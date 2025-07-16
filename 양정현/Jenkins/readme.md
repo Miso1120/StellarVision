@@ -38,6 +38,20 @@ Jenkins는 자바 기반의 오픈소스로, 자바 프로젝트에 최적화 �
 
 
 
-- Jenkins 설치
+**젠킨스에서 git과 maven 설정
+
+- git 설정
+
+global tool configuration -> git 항목 ->Path to Git executable: 젠킨스가 설치된 pc에 git 커맨드를 사용할 수 있는지 확인하고 git 입력
+
+젠킨스 관리->플러그인-> Github 검색, Github plugin 설치 확인
+
+플러그인 maven integration 검색해서 설치 후 global tool configuration에서 git 때와 같이 설정해줌 
+
+
+- maven 프로젝트 생성
+
+jenkins에서 pom 관련 이점을 가지고있다.
+소스코드 관리는 git
 
 
