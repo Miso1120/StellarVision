@@ -55,3 +55,19 @@ jenkins에서 pom 관련 이점을 가지고있다.
 소스코드 관리는 git
 
 
+- IaC (Infrastructure as Code)
+
+**ansible
+- 여러 개의 서버를 효율적으로 관리할 수 있게 해 주는 환경 구성 자동화 도구
+- push 기반 서비스. simple, agentless
+
+**구성도
+- Ansible-server ->Ansible-node01/Ansible-node02/Ansible-node03 (병렬)
+
+ 
+**Install Ansible
+- 리눅스에서 설치, 도커 인스턴스에 설치
+**Run Ansible Server
+
+- 멱등성: 같은 설정을 여러 번 적용하더라도 결과가 달라지지 않는 성질
+**Test Ansible module
