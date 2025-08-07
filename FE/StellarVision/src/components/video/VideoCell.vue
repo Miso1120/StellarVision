@@ -2,6 +2,12 @@
   <div class="video-cell" @click="$emit('select')">
     <img :src="video.thumbnail" class="video-thumbnail"/>
     <div class="video-info">
+      <button 
+      v-if="showEdit"
+      class="delete-button" 
+      @click.stop="clickDeleteVideo(video.id)">
+        삭제
+      </button>
       <div class="video-title">
         {{ video.name }}
         <button
@@ -20,7 +26,10 @@
 
 <script setup>
 import { useRouter } from 'vue-router';
+import { useVideoStore } from '@/stores/video';
 import VideoEditIcon from './VideoEditIcon.vue';
+
+const videoStore = useVideoStore();
 
 const props = defineProps({
   video: {
@@ -33,6 +42,7 @@ const props = defineProps({
   }
 })
 
+// 다시보기 수정
 const emit = defineEmits(['select'])
 
 const router = useRouter()
@@ -41,6 +51,14 @@ const router = useRouter()
 function goToReplayEdit() {
   router.push(`/replay/${props.video.id}/edit`)
 }
+
+// 다시보기 삭제
+async function clickDeleteVideo(videoId) {
+  const status = await videoStore.deleteReplay(videoId);
+  if (status === 200) {
+    alert('영상이 삭제되었습니다.');
+  }
+};
 </script>
 
 <style lang="scss" scoped>

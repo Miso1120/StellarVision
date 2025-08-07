@@ -20,7 +20,16 @@ export const useVideoStore = defineStore('video', () => {
     }
   };
 
-  return {
-    replays, fetchReplays
-  };
+  const deleteReplay = async (replayId) => {
+  try {
+    const res = await commonApi.delete(`/videos/${replayId}`);
+    replays.value = replays.value.filter(video => video.id !== replayId);
+    return res.status;
+  } catch (err) {
+    console.error(`영상(ID: ${replayId}) 삭제 실패:`, err);
+    alert('영상 삭제에 실패했습니다. 다시 시도해주세요.');
+  }
+};
+
+  return { replays, fetchReplays, deleteReplay };
 });
